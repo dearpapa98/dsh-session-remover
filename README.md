@@ -56,11 +56,15 @@ github:dearpapa98/dsh-session-remover
 
 ### 从 npm 安装
 
+npm 包页面：<https://www.npmjs.com/package/dsh-session-task-remover>。
+
 在插件管理的 `install_bundle` 中填 npm 包名：
 
 ```text
 dsh-session-task-remover
 ```
+
+也可以直接执行 `npm install dsh-session-task-remover` 安装包本身；要在 DSH 中启用，仍需通过插件管理登记该 bundle。
 
 ### 从本地目录安装
 
