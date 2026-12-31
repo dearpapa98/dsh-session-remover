@@ -1,5 +1,5 @@
 /**
- * dsh-session-remover - Host entry.
+ * dsh-session-task-remover - Host entry.
  *
  * Registers two authenticated JSON routes for the Web UI and the
  * session_delete agent tool. Both call the same core operation.

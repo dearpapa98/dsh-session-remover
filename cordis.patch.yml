@@ -1,8 +1,8 @@
-# dsh-session-remover bundle patch: inserts the Host row (HTTP routes + session_delete tool).
+# dsh-session-task-remover bundle patch: inserts the Host row (HTTP routes + session_delete tool).
 # No engines.dsh upper bound is declared on purpose: the Host probes capabilities at runtime.
 - insert:
     - id: session-remover
-      name: 'dsh-session-remover'
+      name: 'dsh-session-task-remover'
       config:
         deleteSubagents: true
         # sessionsRoot: ""        # optional override, defaults to <DSH_HOME>/sessions

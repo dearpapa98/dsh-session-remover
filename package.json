@@ -1,5 +1,5 @@
 {
-  "name": "dsh-session-remover",
+  "name": "dsh-session-task-remover",
   "version": "1.0.0",
   "private": true,
   "description": "Permanently delete DSH sessions together with the subagent sessions they own. Stops running work first, then removes logs, projection cache and workspace accounting.",
@@ -25,6 +25,7 @@
   ],
   "keywords": [
     "dsh-plugin",
+    "dsh-session-task-remover",
     "deepseek-harness",
     "session",
     "subagent",

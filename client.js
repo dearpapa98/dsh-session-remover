@@ -1,12 +1,12 @@
 /**
- * dsh-session-remover - Web Client half.
+ * dsh-session-task-remover - Web Client half.
  *
  * Registers a danger action in the shared session context menu and renders
  * its own confirmation dialog into the host's shell.overlay slot. No host
  * Client package is imported; only React from the module table is required.
  */
 (function () {
-  var PACKAGE = 'dsh-session-remover';
+  var PACKAGE = 'dsh-session-task-remover';
   var PREVIEW = '/__dsh-session-remover/preview';
   var DELETE = '/__dsh-session-remover/delete';
 

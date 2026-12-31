@@ -1,4 +1,4 @@
-# dsh-session-remover 会话任务删除器
+# dsh-session-task-remover 会话任务删除器
 
 为 DeepSeek Harness（DSH）提供会话与子代理任务的永久删除能力：侧栏会话右键菜单、确认弹窗，以及 `session_delete` 工具。
 
@@ -17,7 +17,7 @@
 ## 目录结构
 
 ```text
-dsh-session-remover/
+dsh-session-task-remover/
   package.json          插件清单（dsh.bundle.patch / dsh.client）
   cordis.patch.yml      插入 Host 行，配置 deleteSubagents: true
   index.js              Host 入口：两条 HTTP 路由与 session_delete 工具
@@ -40,21 +40,40 @@ dsh-session-remover/
 
 ## 安装
 
-仓库地址：<https://github.com/dearpapa98/dsh-session-remover>。
+GitHub 仓库：<https://github.com/dearpapa98/dsh-session-remover>。npm 包名：`dsh-session-task-remover`（npm 上已有的 `dsh-session-remover` 是另一位作者的回收站版插件，不是本插件）。
 
-1. 克隆到本机一个固定目录：
+当前 DSH Desktop 0.3.0-rc.4 没有独立的 `dsh plugin add` 命令行；官方安装入口是插件管理器的 `install_bundle`，它接受 npm 包名、Git 地址或本地目录。
+
+### 从 GitHub 直接安装
+
+在 DSH 插件管理（`plugin_manager` 的 `install_bundle`）中把 target 填为：
+
+```text
+github:dearpapa98/dsh-session-remover
+```
+
+不需要先克隆或手动编辑 profile。安装由插件管理器完成包安装与 bundle 选择，重启或重载桌面端后生效。
+
+### 从 npm 安装
+
+在插件管理的 `install_bundle` 中填 npm 包名：
+
+```text
+dsh-session-task-remover
+```
+
+### 从本地目录安装
 
 ```bash
 git clone https://github.com/dearpapa98/dsh-session-remover.git
 ```
 
-2. 用 DSH 的插件管理（`plugin_manager` 的 `install_bundle`）指向克隆目录的绝对路径，由它完成包安装与 bundle 选择；也可以直接在插件管理中选择这个本地目录安装。
-3. 重启或重载桌面端，在侧栏会话右键菜单中应出现「删除会话」。
+把 `install_bundle` 的 target 指向克隆目录的绝对路径。
 
 仓库本身不直接修改你的 profile。安装后在 profile 清单中应能看到：
 
-- `dependencies` 含 `"dsh-session-remover": "file:<本目录绝对路径>"`；
-- `dsh.profile.bundles` 含 `"dsh-session-remover"`。
+- `dependencies` 含 `"dsh-session-task-remover"`（GitHub 安装时为对应的 Git 地址）；
+- `dsh.profile.bundles` 含 `"dsh-session-task-remover"`。
 
 安装前建议备份 `~/.dsh/profiles/desktop/package.json`。卸载时用插件管理移除该 bundle；已经删除的会话不会因卸载而恢复。
 
