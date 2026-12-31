@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "会话任务删除器",
+    "description": "在侧栏会话菜单和 session_delete 工具中永久删除会话，连同它拥有的子代理任务；运行中的任务会先停止，再清理日志、投影缓存与工作区记账。",
+    "detail": "docs/DETAIL.md"
+  }
+}

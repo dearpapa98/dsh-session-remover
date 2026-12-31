@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Session task remover">
+  <rect x="6" y="6" width="116" height="116" rx="26" fill="#1f3b4d"/>
+  <g fill="none" stroke="#e9f2f5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M36 34h56v44a12 12 0 0 1-12 12H48a12 12 0 0 1-12-12V34z" transform="translate(6 6)"/>
+    <path d="M46 27h36" transform="translate(6 6)"/>
+    <path d="M58 42v30M70 42v30" transform="translate(0 6)" stroke="#f2b8a2"/>
+  </g>
+  <circle cx="96" cy="96" r="18" fill="#d95f4b"/>
+  <path d="M88 96h16" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+</svg>
