@@ -7,6 +7,10 @@
  */
 (function () {
   var PACKAGE = 'dsh-session-task-remover';
+  // Module-level binding: Dialog is declared in this closure, while require('react')
+  // only runs inside the lazy module factory below. A `var React` local to the
+  // factory would leave Dialog resolving an undefined identifier at render time.
+  var React = null;
   var PREVIEW = '/__dsh-session-remover/preview';
   var DELETE = '/__dsh-session-remover/delete';
 
@@ -329,7 +333,11 @@
   window.__ModuleLoader__.load({
     id: PACKAGE,
     factory: function (require) {
-      var React = require('react');
+      var reactModule = require('react');
+      React = reactModule && typeof reactModule.useState === 'function'
+        ? reactModule
+        : (reactModule && reactModule.default ? reactModule.default : reactModule);
+      if (!React || typeof React.createElement !== 'function') throw new Error(PACKAGE + ': React is unavailable');
       return { apply: apply, inject: ['slots'] };
     }
   });

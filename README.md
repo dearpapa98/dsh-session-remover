@@ -27,7 +27,8 @@ dsh-session-task-remover/
   locale/en.json        英文名称与简介
   icon.svg              插件图标
   docs/DETAIL.md        插件详情页文档
-  test/core.test.mjs    自动化测试（模拟宿主）
+  test/core.test.mjs    核心删除逻辑测试（模拟宿主）
+  test/client.test.mjs  客户端菜单/弹窗/删除流程测试（模拟 React 与 fetch）
   LICENSE               MIT
 ```
 
@@ -36,7 +37,7 @@ dsh-session-task-remover/
 - 本机 DSH Desktop：`@deepseek-ai/dsh-desktop` 0.3.0-rc.4（运行时同为 0.3.0-rc.4）。
 - 插件为纯 ESM，零运行时依赖，仅使用 Node 内置模块 `node:fs`、`node:os`、`node:path`。
 - `package.json` 的 `engines` 只声明 `node: >=22`，有意不声明 `engines.dsh` 上界，也不依赖任何 `@deepseek-ai/*` 包。
-- 自动化测试 12 项全部通过（模拟宿主）；真实用户数据只做过只读预演，未执行真实删除。
+- 自动化测试 18 项全部通过（Node v24.22.3：核心 12 项 + 客户端 6 项）。建议用 Node 24 的内置测试运行器执行 `npm test`。
 
 ## 安装
 
@@ -168,12 +169,19 @@ git clone https://github.com/dearpapa98/dsh-session-remover.git
 ## 开发与测试
 
 ```bash
-node --test test/core.test.mjs
+npm test
 node --check index.js
 node --check client.js
 ```
 
-测试覆盖：ID 归一化、级联由深到浅且不删 fork 与无关会话、保留子代理、以子代理为目标只删其子树、根 fork 隔离、裸 UUID 根清理工作区的 `session-` 前缀记账、代理永不空闲时保留文件并报告、未知后端拒绝、非法或未知 ID、只读操作不产生副作用、磁盘扫描、HTTP 路由鉴权与 Origin 校验、工具注册与调用者保护。
+测试覆盖：ID 归一化、级联由深到浅且不删 fork 与无关会话、保留子代理、以子代理为目标只删其子树、根 fork 隔离、裸 UUID 根清理工作区的 `session-` 前缀记账、代理永不空闲时保留文件并报告、未知后端拒绝、非法或未知 ID、只读操作不产生副作用、磁盘扫描、HTTP 路由鉴权与 Origin 校验、工具注册与调用者保护；客户端覆盖模块注册、右键菜单贡献、预览弹窗渲染、确认删除与请求载荷、取消不删除、失败提示与关闭行为。
+
+## 更新记录
+
+### 1.0.1
+
+- 修复点击右键菜单「删除会话」后没有弹窗的问题：`client.js` 的弹窗组件运行在模块闭包里，但 `React` 之前只在懒加载工厂内用 `var` 声明，组件渲染时解析到未定义标识符并抛出 `ReferenceError: React is not defined`。现在工厂会把 `require('react')` 的结果（含 default 包装的互操作形式）赋给模块级绑定，弹窗可以正常渲染。
+- 新增 `test/client.test.mjs` 回归测试，覆盖菜单、弹窗、确认删除与失败路径。
 
 ## 参考与许可
 
