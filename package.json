@@ -31,6 +31,14 @@
     "delete"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dearpapa98/dsh-session-remover.git"
+  },
+  "homepage": "https://github.com/dearpapa98/dsh-session-remover#readme",
+  "bugs": {
+    "url": "https://github.com/dearpapa98/dsh-session-remover/issues"
+  },
   "engines": {
     "node": ">=22"
   },

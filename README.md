@@ -40,9 +40,18 @@ dsh-session-remover/
 
 ## 安装
 
-本任务只把插件源码放在工作区，**没有**写入 `~/.dsh/profiles/desktop`。需要安装时，请用 DSH 的插件管理（`plugin_manager` 的 `install_bundle`）指向本目录的绝对路径，由它完成包安装与 bundle 选择，然后重启或重载桌面端。
+仓库地址：<https://github.com/dearpapa98/dsh-session-remover>。
 
-安装后在 profile 清单中应能看到：
+1. 克隆到本机一个固定目录：
+
+```bash
+git clone https://github.com/dearpapa98/dsh-session-remover.git
+```
+
+2. 用 DSH 的插件管理（`plugin_manager` 的 `install_bundle`）指向克隆目录的绝对路径，由它完成包安装与 bundle 选择；也可以直接在插件管理中选择这个本地目录安装。
+3. 重启或重载桌面端，在侧栏会话右键菜单中应出现「删除会话」。
+
+仓库本身不直接修改你的 profile。安装后在 profile 清单中应能看到：
 
 - `dependencies` 含 `"dsh-session-remover": "file:<本目录绝对路径>"`；
 - `dsh.profile.bundles` 含 `"dsh-session-remover"`。
