@@ -1,8 +1,10 @@
 /**
  * dsh-session-task-remover - Host entry.
  *
- * Registers two authenticated JSON routes for the Web UI and the
- * session_delete agent tool. Both call the same core operation.
+ * Registers two authenticated JSON routes for the Web UI. The optional
+ * session_delete agent tool is registered only when config.exposeTool is
+ * explicitly true, because registrations in this scope are inherited by all
+ * unrestricted sessions. Manual deletion through the sidebar is the default.
  */
 import {
   PACKAGE_NAME, ROUTE_PREFIX, TOOL_NAME, RemoveError,
@@ -162,6 +164,11 @@ const TOOL_DESCRIPTION = [
   'The session this tool call runs in, and any ancestor of it, is refused. Deletion is irreversible.',
 ].join(' ');
 
+/**
+ * Opt-in model tool. Registration happens in the calling (global) scope, so
+ * enabling this exposes session_delete to every session that is not filtered
+ * by its preset. Keep it off unless the user explicitly asks for it.
+ */
 function registerTool(ctx, config) {
   const tools = service(ctx, 'tools');
   if (!tools || typeof tools.register !== 'function') return;
@@ -258,6 +265,8 @@ function registerTool(ctx, config) {
 }
 
 export function apply(ctx, config = {}) {
+  const settings = config && typeof config === 'object' ? config : {};
+  const exposeTool = settings.exposeTool === true;
   // Routes: the web surface owns their lifetime through ctx.inject.
   if (typeof ctx.inject === 'function') {
     ctx.inject(['webServer'], (sub) => {
@@ -267,7 +276,7 @@ export function apply(ctx, config = {}) {
         return;
       }
       const registerRoute = (path, action) => {
-        const dispose = web.register({ kind: 'exact', path, auth: 'required', handler: route(ctx, config, action) });
+        const dispose = web.register({ kind: 'exact', path, auth: 'required', handler: route(ctx, settings, action) });
         if (typeof dispose === 'function' && typeof sub.effect === 'function') {
           sub.effect(() => dispose, 'session-remover: ' + action + ' route');
         }
@@ -275,10 +284,14 @@ export function apply(ctx, config = {}) {
       registerRoute(ROUTE_PREFIX + '/preview', 'preview');
       registerRoute(ROUTE_PREFIX + '/delete', 'delete');
     });
-    ctx.inject(['tools'], (sub) => {
-      const tools = service(sub, 'tools');
-      if (!tools || typeof tools.register !== 'function') return;
-      registerTool(sub, config);
-    });
+    // Manual-first: the sidebar menu only calls the authenticated routes above.
+    // The model tool is global when registered, so it must be opted into.
+    if (exposeTool) {
+      ctx.inject(['tools'], (sub) => {
+        const tools = service(sub, 'tools');
+        if (!tools || typeof tools.register !== 'function') return;
+        registerTool(sub, settings);
+      });
+    }
   }
 }

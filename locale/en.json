@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Session task remover",
-    "description": "Permanently delete a session from the sidebar menu or the session_delete tool, together with the subagent tasks it owns. Running work is stopped first; logs, projection cache and workspace accounting are removed.",
+    "description": "Permanently delete a session from the sidebar context menu, together with the subagent tasks it owns. Running work is stopped first; logs, projection cache and workspace accounting are removed. No model tool is registered by default: deletion is manual only.",
     "detail": "docs/DETAIL.md"
   }
 }

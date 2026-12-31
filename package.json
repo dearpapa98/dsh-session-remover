@@ -1,7 +1,7 @@
 {
   "name": "dsh-session-task-remover",
-  "version": "1.0.1",
-  "description": "Permanently delete DSH sessions together with the subagent sessions they own. Stops running work first, then removes logs, projection cache and workspace accounting.",
+  "version": "1.0.2",
+  "description": "Permanently delete DSH sessions from the sidebar menu, together with the subagent sessions they own. Manual only by default (no model tool registered); stops running work first, then removes logs, projection cache and workspace accounting.",
   "type": "module",
   "main": "./index.js",
   "scripts": {

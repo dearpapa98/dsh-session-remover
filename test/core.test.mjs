@@ -305,15 +305,14 @@ function mockResponse() {
   return res;
 }
 
-test('host entry registers authenticated routes and the session_delete tool', async (t) => {
+test('host entry registers authenticated routes and no model tool by default', async (t) => {
   const w = makeWorld();
   t.after(() => fs.rmSync(w.tmp, { recursive: true, force: true }));
   seedStandard(w);
   apply(w.ctx, w.rawConfig);
   assert.ok(w.state.routes.has('/__dsh-session-remover/preview'));
   assert.ok(w.state.routes.has('/__dsh-session-remover/delete'));
-  assert.equal(w.state.tools.length, 1);
-  assert.equal(w.state.tools[0].name, 'session_delete');
+  assert.equal(w.state.tools.length, 0);
 
   const deleteRoute = w.state.routes.get('/__dsh-session-remover/delete');
   const previewRoute = w.state.routes.get('/__dsh-session-remover/preview');
@@ -336,6 +335,38 @@ test('host entry registers authenticated routes and the session_delete tool', as
   await previewRoute.handler(mockRequest('POST', { sessionId: '../x' }), res, {});
   assert.equal(res.statusCode, 400);
 
+  // Manual deletion works entirely through the authenticated route.
+  res = mockResponse();
+  await deleteRoute.handler(mockRequest('POST', { sessionId: ROOT }), res, {});
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.json().ok, true);
+  assert.equal(exists(path.join(w.sessionsRoot, 'proj', ROOT)), false);
+  assert.equal(exists(path.join(w.sessionsRoot, 'proj', FORK)), true);
+
+  res = mockResponse();
+  await deleteRoute.handler(mockRequest('POST', { sessionId: NEWROOT }), res, {});
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.json().ok, true);
+});
+
+test('only boolean exposeTool: true opts into registering the model tool', async (t) => {
+  const w = makeWorld();
+  t.after(() => fs.rmSync(w.tmp, { recursive: true, force: true }));
+  seedStandard(w);
+  apply(w.ctx, { ...w.rawConfig, exposeTool: 'true' });
+  assert.equal(w.state.routes.has('/__dsh-session-remover/delete'), true);
+  assert.equal(w.state.tools.length, 0);
+  apply(w.ctx, { ...w.rawConfig, exposeTool: 1 });
+  assert.equal(w.state.tools.length, 0);
+});
+
+test('opted-in session_delete still refuses the calling session and its ancestors', async (t) => {
+  const w = makeWorld();
+  t.after(() => fs.rmSync(w.tmp, { recursive: true, force: true }));
+  seedStandard(w);
+  apply(w.ctx, { ...w.rawConfig, exposeTool: true });
+  assert.equal(w.state.tools.length, 1);
+  assert.equal(w.state.tools[0].name, 'session_delete');
   const tool = w.state.tools[0];
   w.state.initiator = { id: UNRELATED };
   await assert.rejects(() => tool.execute({ sessionId: UNRELATED }, {}), /refused/);
@@ -350,9 +381,4 @@ test('host entry registers authenticated routes and the session_delete tool', as
   assert.ok(discover.includes(NEWROOT));
   const tree = await tool.execute({ discoverTree: NEWROOT }, {});
   assert.ok(tree.includes('子代理后代: 0 个'));
-
-  res = mockResponse();
-  await deleteRoute.handler(mockRequest('POST', { sessionId: NEWROOT }), res, {});
-  assert.equal(res.statusCode, 200);
-  assert.equal(res.json().ok, true);
 });
